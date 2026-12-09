@@ -96,3 +96,21 @@ class GeodeAudio {
   playBarrierBlock() {
     this.playTone(180, 0.16, 'sawtooth', 0.08, 110);
   }
+
+  playCyanRedirect() {
+    this.playTone(740, 0.14, 'sine', 0.1, 980);
+  }
+
+  playShardHit() {
+    this.playTone(145, 0.28, 'sawtooth', 0.12, 72);
+    setTimeout(() => this.playTone(110, 0.24, 'square', 0.07, 65), 60);
+  }
+
+  playSpecial() {
+    this.playTone(392, 0.18, 'triangle', 0.12, 784);
+    setTimeout(() => this.playTone(987.77, 0.25, 'sine', 0.11), 80);
+  }
+
+  playWin(isGrand = false) {
+    const notes = isGrand
+      ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98]
