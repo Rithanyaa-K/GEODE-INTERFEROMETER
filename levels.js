@@ -169,3 +169,46 @@ window.GEODE_LEVELS = [
     targets: [
       { id: 'T1', node: 'T1', ripplePhase: 0, mode: 'single', label: 'Ripple 0°' },
       { id: 'T2', node: 'T2', ripplePhase: 2, mode: 'single', label: 'Ripple 180°' }
+    ],
+    barriers: [
+      { id: 'BC1', node: 'C1', color: 'cyan', period: 4.4, activeRatio: 0.55, offset: 0.0, redirectTo: 'S3' }
+    ],
+    shards: [],
+    energyOrb: { x: 650, y: 300, radius: 18 }
+  },
+
+  // LEVEL 5 – Resonant Shards
+  {
+    id: 5,
+    name: 'Resonant Shards',
+    subtitle: 'Avoid active crimson shards or use Resonance Shield (3) to protect the path.',
+    hint: 'Route waves via the upper S2 path when Shard SH1 is active, or activate Resonance Shield (3) to pass safely through the lower channel.',
+    maxMoves: null,
+    startEnergy: 65,
+    instabilityRate: 0,
+    nodes: {
+      E1: { x: 100, y: 300, type: 'emitter' },
+      S1: { x: 280, y: 300, type: 'socket', label: 'S1' },
+      S2: { x: 500, y: 140, type: 'socket', label: 'S2' },
+      S3: { x: 500, y: 460, type: 'socket', label: 'S3' },
+      N1: { x: 690, y: 300, type: 'node' },
+      T1: { x: 880, y: 140, type: 'target' },
+      T2: { x: 880, y: 460, type: 'target' }
+    },
+    channels: [
+      { from: 'E1', to: 'S1' },
+      { from: 'S1', to: 'S2' },
+      { from: 'S1', to: 'S3' },
+      { from: 'S2', to: 'T1' },
+      { from: 'S2', to: 'N1' },
+      { from: 'S3', to: 'T2' },
+      { from: 'N1', to: 'T2' }
+    ],
+    emitters: [
+      { id: 'E1', node: 'E1', phase: 0, interval: 2.1, speed: 205, energy: 25 }
+    ],
+    splitters: [
+      { id: 'SP1', socket: 'S1', rot: 0 },
+      { id: 'SP2', socket: 'S2', rot: 2 }
+    ],
+    targets: [
