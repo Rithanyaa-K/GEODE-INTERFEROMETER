@@ -30,3 +30,34 @@
           <div class="meter-track">
             <div id="hud-energy-bar" class="meter-fill energy-fill" style="width: 50%"></div>
           </div>
+        </div>
+
+        <div class="meter-box">
+          <div class="meter-header">
+            <span class="meter-label">INSTABILITY</span>
+            <span id="hud-instab-val" class="meter-num rose">0%</span>
+          </div>
+          <div class="meter-track">
+            <div id="hud-instab-bar" class="meter-fill instab-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-status">
+        <div class="status-chip" title="Active Barrier States">
+          <span class="chip-label">BARRIER</span>
+          <span id="hud-barrier" class="chip-val">—</span>
+        </div>
+        <div class="status-chip" title="Selected Splitter / Wave Phase">
+          <span class="chip-label">PHASE</span>
+          <span id="hud-phase" class="chip-val">0°</span>
+        </div>
+        <div class="status-chip" id="hud-moves-chip" title="Remaining Moves (if limited)">
+          <span class="chip-label">MOVES</span>
+          <span id="hud-moves" class="chip-val">∞</span>
+        </div>
+        <div class="status-chip">
+          <span class="chip-label">SCORE</span>
+          <span id="hud-score" class="chip-val gold">0</span>
+        </div>
+      </div>
