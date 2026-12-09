@@ -255,3 +255,46 @@ window.GEODE_LEVELS = [
       { from: 'S3', to: 'T2' }
     ],
     emitters: [
+      { id: 'E1', node: 'E1', phase: 0, interval: 2.2, speed: 215, energy: 25 },
+      { id: 'E2', node: 'E2', phase: 2, interval: 2.2, speed: 215, energy: 25 }
+    ],
+    splitters: [
+      { id: 'SP1', socket: 'S1', rot: 2 },
+      { id: 'SP2', socket: 'S2', rot: 0 },
+      { id: 'SP3', socket: 'S3', rot: 0 }
+    ],
+    targets: [
+      { id: 'T1', node: 'T1', ripplePhase: 0, mode: 'single', label: 'Ripple 0°' },
+      { id: 'T2', node: 'T2', ripplePhase: 0, mode: 'dual', label: 'Dual Δ180°' }
+    ],
+    barriers: [
+      { id: 'BC1', node: 'C1', color: 'cyan', period: 4.5, activeRatio: 0.5, offset: 0.0, redirectTo: 'S3' },
+      { id: 'BR1', node: 'B1', color: 'red', period: 4.0, activeRatio: 0.4, offset: 0.3 },
+      { id: 'BA1', node: 'B2', color: 'amber', period: 4.8, activeRatio: 0.35, offset: 0.1 }
+    ],
+    shards: []
+  },
+
+  // LEVEL 7 – Shifting Geode
+  {
+    id: 7,
+    name: 'Shifting Geode',
+    subtitle: 'Channels shift open and closed while resonant shards patrol the cavern.',
+    hint: 'Watch the dashed shifting channels! Move SP1/SP2 between S2 and S3 as channels open, and dodge the moving shard.',
+    maxMoves: null,
+    startEnergy: 70,
+    instabilityRate: 0.3,
+    nodes: {
+      E1: { x: 100, y: 300, type: 'emitter' },
+      S1: { x: 280, y: 300, type: 'socket', label: 'S1' },
+      S2: { x: 480, y: 150, type: 'socket', label: 'S2' },
+      S3: { x: 480, y: 450, type: 'socket', label: 'S3' },
+      S4: { x: 690, y: 300, type: 'socket', label: 'S4' },
+      T1: { x: 880, y: 150, type: 'target' },
+      T2: { x: 880, y: 450, type: 'target' }
+    },
+    channels: [
+      { from: 'E1', to: 'S1' },
+      { from: 'S1', to: 'S2', shiftPeriod: 7.0, shiftOffset: 0.0 },
+      { from: 'S1', to: 'S3', shiftPeriod: 7.0, shiftOffset: 0.5 },
+      { from: 'S2', to: 'T1' },
