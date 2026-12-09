@@ -61,3 +61,36 @@
           <span id="hud-score" class="chip-val gold">0</span>
         </div>
       </div>
+
+      <div class="hud-controls">
+        <button id="btn-hint" class="icon-btn" title="Show Hint (H)">💡</button>
+        <button id="btn-sound" class="icon-btn" title="Toggle Audio (M)">🔊</button>
+        <button id="btn-pause" class="icon-btn" title="Pause (P)">⏸</button>
+        <button id="btn-restart" class="icon-btn danger" title="Instant Restart (R)">↻</button>
+        <button id="btn-menu" class="icon-btn" title="Main Menu">☰</button>
+      </div>
+    </header>
+
+    <!-- Main Canvas Stage -->
+    <main id="stage-wrap">
+      <canvas id="game-canvas" width="1000" height="600"></canvas>
+
+      <!-- Hint Toast -->
+      <div id="hint-banner" class="hint-banner hidden">
+        <span class="hint-icon">💎</span>
+        <span id="hint-text"></span>
+        <button id="hint-close" class="hint-close">✕</button>
+      </div>
+
+      <!-- Main Menu Overlay -->
+      <section id="overlay-menu" class="overlay">
+        <div class="panel menu-panel">
+          <div class="crystal-emblem">◈</div>
+          <h1 class="game-title">GEODE INTERFEROMETER</h1>
+          <p class="game-subtitle">Quartz-Facet Wave Strategy &bull; 10 Crystalline Cavern Levels</p>
+          <div class="menu-stats">
+            <span>Completed: <strong id="menu-completed">0 / 10</strong></span>
+            <span>Best Score: <strong id="menu-best-score">0</strong></span>
+          </div>
+          <div class="menu-buttons">
+            <button id="btn-play" class="primary-btn">Enter the Geode</button>
