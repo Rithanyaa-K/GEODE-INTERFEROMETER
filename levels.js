@@ -41,3 +41,46 @@ window.GEODE_LEVELS = [
   },
 
   // LEVEL 2 – Double Path
+  {
+    id: 2,
+    name: 'Double Path',
+    subtitle: 'Clear both crystal channels within 6 splitter moves.',
+    hint: 'Move SP1 to S2 and rotate it to +180° to clear Top Target. Move SP2 to S4 and rotate to +90° (with Emitter E2 at 90°) to reach 180° or match the target!',
+    maxMoves: 6,
+    startEnergy: 50,
+    instabilityRate: 0,
+    nodes: {
+      E1: { x: 100, y: 170, type: 'emitter' },
+      E2: { x: 100, y: 430, type: 'emitter' },
+      S1: { x: 320, y: 170, type: 'socket', label: 'S1' },
+      S2: { x: 550, y: 170, type: 'socket', label: 'S2' },
+      S3: { x: 320, y: 430, type: 'socket', label: 'S3' },
+      S4: { x: 550, y: 430, type: 'socket', label: 'S4' },
+      T1: { x: 870, y: 120, type: 'target' },
+      T2: { x: 870, y: 480, type: 'target' },
+      D1: { x: 870, y: 260, type: 'sink' },
+      D2: { x: 870, y: 340, type: 'sink' }
+    },
+    channels: [
+      { from: 'E1', to: 'S1' },
+      { from: 'S1', to: 'S2' },
+      { from: 'S2', to: 'T1' },
+      { from: 'S2', to: 'D1' },
+      { from: 'E2', to: 'S3' },
+      { from: 'S3', to: 'S4' },
+      { from: 'S4', to: 'T2' },
+      { from: 'S4', to: 'D2' }
+    ],
+    emitters: [
+      { id: 'E1', node: 'E1', phase: 0, interval: 2.3, speed: 195, energy: 20 },
+      { id: 'E2', node: 'E2', phase: 1, interval: 2.5, speed: 195, energy: 20 }
+    ],
+    splitters: [
+      { id: 'SP1', socket: 'S1', rot: 0 },
+      { id: 'SP2', socket: 'S3', rot: 0 }
+    ],
+    targets: [
+      { id: 'T1', node: 'T1', ripplePhase: 0, mode: 'single', label: 'Ripple 0°' },
+      { id: 'T2', node: 'T2', ripplePhase: 0, mode: 'single', label: 'Ripple 0°' }
+    ],
+    barriers: [],
