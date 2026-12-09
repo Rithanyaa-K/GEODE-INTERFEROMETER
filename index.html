@@ -94,3 +94,36 @@
           </div>
           <div class="menu-buttons">
             <button id="btn-play" class="primary-btn">Enter the Geode</button>
+            <button id="btn-levels" class="secondary-btn">Level Select (1–10)</button>
+            <button id="btn-how" class="secondary-btn">Field Guide &amp; Controls</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Level Select Overlay -->
+      <section id="overlay-levels" class="overlay hidden">
+        <div class="panel levels-panel">
+          <div class="panel-header">
+            <h2>Select Cavern Chamber</h2>
+            <button id="btn-levels-back" class="close-btn">✕ Back</button>
+          </div>
+          <div id="levels-grid" class="levels-grid"></div>
+          <div class="levels-footer">
+            <button id="btn-reset-progress" class="text-btn">Reset Saved Progress</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instructions Overlay -->
+      <section id="overlay-how" class="overlay hidden">
+        <div class="panel how-panel">
+          <div class="panel-header">
+            <h2>Geode Interferometer — Field Guide</h2>
+            <button id="btn-how-back" class="close-btn">✕ Back</button>
+          </div>
+          <div class="how-grid">
+            <div class="how-card">
+              <h3>◈ Quartz Wave-Splitters</h3>
+              <p>Splitters divide incoming light waves into two crystal channels and shift their phase (0°, 90°, 180°, 270°). Move splitters between open sockets and rotate them to align wave paths.</p>
+            </div>
+            <div class="how-card">
