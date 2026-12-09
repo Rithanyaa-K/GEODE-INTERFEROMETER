@@ -114,3 +114,18 @@ class GeodeAudio {
   playWin(isGrand = false) {
     const notes = isGrand
       ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98]
+      : [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((n, i) => {
+      setTimeout(() => this.playTone(n, 0.38, 'triangle', 0.13), i * 95);
+    });
+  }
+
+  playLose() {
+    const notes = [330, 277.18, 220, 146.83];
+    notes.forEach((n, i) => {
+      setTimeout(() => this.playTone(n, 0.3, 'sawtooth', 0.09), i * 110);
+    });
+  }
+}
+
+window.GeodeAudio = new GeodeAudio();
