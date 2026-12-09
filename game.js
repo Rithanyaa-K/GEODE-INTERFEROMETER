@@ -517,3 +517,68 @@
       if (ts.cleared) return;
 
       if (target.mode === 'single') {
+        const needed = (target.ripplePhase + 2) % 4;
+        if (w.phase === needed) {
+          ts.cleared = true;
+          state.energy = Math.min(state.maxEnergy, state.energy + w.energy);
+          state.instability = Math.max(0, state.instability - 8);
+          state.score += 250;
+          spawnParticles(node.x, node.y, '#10b981', 28);
+          window.GeodeAudio.playCancelSuccess();
+          setTicker(`Cancelled ${target.id}! +250 Score & +${w.energy} Energy.`);
+          checkAllTargetsCleared();
+        } else {
+          state.instability = Math.min(100, state.instability + 7);
+          spawnParticles(node.x, node.y, '#f43f5e', 12);
+          window.GeodeAudio.playBarrierBlock();
+          setTicker(`Misaligned wave at ${target.id} (got ${PHASE_LABELS[w.phase]}, need ${PHASE_LABELS[needed]}).`);
+        }
+      } else if (target.mode === 'dual') {
+        if (ts.recentWave && (state.elapsed - ts.recentWave.time) < 3.6) {
+          if ((ts.recentWave.phase + 2) % 4 === w.phase) {
+            ts.cleared = true;
+            state.energy = Math.min(state.maxEnergy, state.energy + 35);
+            state.instability = Math.max(0, state.instability - 10);
+            state.score += 400;
+            spawnParticles(node.x, node.y, '#10b981', 34);
+            window.GeodeAudio.playCancelSuccess();
+            setTicker(`Dual-Wave Cancellation at ${target.id}! +400 Score!`);
+            checkAllTargetsCleared();
+            return;
+          }
+        }
+        ts.recentWave = { phase: w.phase, time: state.elapsed };
+        spawnParticles(node.x, node.y, PHASE_COLORS[w.phase], 10);
+      }
+      return;
+    }
+
+    // 3. Check Splitter at node
+    const splitter = getSplitterAt(w.toNode);
+    const outgoing = lvl.channels.filter(c => c.from === w.toNode && !c.cyanOnly && isChannelOpen(c));
+    if (splitter) {
+      const shiftedPhase = (w.phase + splitter.rot) % 4;
+      outgoing.forEach(ch => {
+        spawnWave(w.toNode, ch.to, shiftedPhase, w.speed, w.energy);
+      });
+      return;
+    }
+
+    // 4. Pass-through node
+    if (outgoing.length > 0) {
+      spawnWave(w.toNode, outgoing[0].to, w.phase, w.speed, w.energy);
+    }
+  }
+
+  function checkAllTargetsCleared() {
+    const allCleared = state.level.targets.every(t => state.targetStates[t.id].cleared);
+    if (!allCleared) return;
+
+    if (state.level.hasCore && !state.coreCharging) {
+      state.coreCharging = true;
+      setTicker('All 3 objectives cleared! Awakening the Grand Geode Core...');
+      window.GeodeAudio.playSpecial();
+      return;
+    }
+
+    triggerWin();
