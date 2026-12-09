@@ -426,3 +426,46 @@ window.GEODE_LEVELS = [
     targets: [
       { id: 'T1', node: 'T1', ripplePhase: 0, mode: 'single', label: 'Ripple 0°' },
       { id: 'T2', node: 'T2', ripplePhase: 1, mode: 'single', label: 'Ripple 90°' },
+      { id: 'T3', node: 'T3', ripplePhase: 2, mode: 'single', label: 'Ripple 180°' }
+    ],
+    barriers: [
+      { id: 'BR1', node: 'B1', color: 'red', period: 3.6, activeRatio: 0.42, offset: 0.0 },
+      { id: 'BC1', node: 'C1', color: 'cyan', period: 4.1, activeRatio: 0.5, offset: 0.3, redirectTo: 'T2' },
+      { id: 'BA1', node: 'B2', color: 'amber', period: 3.9, activeRatio: 0.38, offset: 0.2 }
+    ],
+    shards: [
+      { id: 'SH1', x: 660, y: 190, radius: 78, period: 3.8, activeRatio: 0.5, offset: 0.0 },
+      { id: 'SH2', x: 660, y: 410, radius: 78, period: 4.2, activeRatio: 0.5, offset: 0.5 }
+    ]
+  },
+
+  // LEVEL 10 – The Grand Geode Core
+  {
+    id: 10,
+    name: 'The Grand Geode Core',
+    subtitle: 'Cancel all 3 major nodes to awaken the Central Crystal Core!',
+    hint: 'Clear T1, T2, and T3 first! Use Facet Shift (2) and Resonance Shield (3) to master the moving shards and shifting emitter phases.',
+    maxMoves: null,
+    startEnergy: 80,
+    instabilityRate: 0.5,
+    hasCore: true,
+    nodes: {
+      E1: { x: 90, y: 150, type: 'emitter' },
+      E2: { x: 90, y: 450, type: 'emitter' },
+      S1: { x: 260, y: 150, type: 'socket', label: 'S1' },
+      S2: { x: 260, y: 450, type: 'socket', label: 'S2' },
+      B1: { x: 430, y: 150, type: 'node' },
+      C1: { x: 430, y: 300, type: 'node' },
+      B2: { x: 430, y: 450, type: 'node' },
+      S3: { x: 610, y: 150, type: 'socket', label: 'S3' },
+      S4: { x: 610, y: 300, type: 'socket', label: 'S4' },
+      S5: { x: 610, y: 450, type: 'socket', label: 'S5' },
+      CORE: { x: 760, y: 300, type: 'core' },
+      T1: { x: 890, y: 130, type: 'target' },
+      T2: { x: 890, y: 300, type: 'target' },
+      T3: { x: 890, y: 470, type: 'target' }
+    },
+    channels: [
+      { from: 'E1', to: 'S1' },
+      { from: 'S1', to: 'B1' },
+      { from: 'S1', to: 'C1' },
