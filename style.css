@@ -254,3 +254,55 @@ html, body {
   background: none;
   border: none;
   color: var(--text-dim);
+  cursor: pointer;
+  font-size: 14px;
+  margin-left: 6px;
+}
+
+.hint-close:hover { color: #fff; }
+
+/* Bottom Action Bar */
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: rgba(9, 13, 27, 0.95);
+  border-top: 1px solid var(--border-glow);
+  flex-shrink: 0;
+}
+
+.action-group {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn, .special-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(24, 34, 62, 0.85);
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.action-btn:hover, .special-btn:hover:not(:disabled) {
+  border-color: var(--cyan);
+  background: rgba(56, 189, 248, 0.16);
+  transform: translateY(-1px);
+}
+
+.special-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.special-btn.active-buff {
