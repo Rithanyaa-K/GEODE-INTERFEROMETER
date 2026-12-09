@@ -357,3 +357,54 @@ html, body {
 /* Overlays */
 .overlay {
   position: absolute;
+  inset: 0;
+  background: rgba(4, 7, 16, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 25;
+  padding: 16px;
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glow);
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(56, 189, 248, 0.14);
+  max-width: 92vw;
+}
+
+.menu-panel {
+  width: 460px;
+  text-align: center;
+}
+
+.small-panel {
+  width: 420px;
+  text-align: center;
+}
+
+.levels-panel {
+  width: 780px;
+}
+
+.how-panel {
+  width: 820px;
+}
+
+.crystal-emblem {
+  font-size: 46px;
+  color: var(--cyan);
+  text-shadow: 0 0 22px rgba(56, 189, 248, 0.85);
+  margin-bottom: 8px;
+}
+
+.win-glow { color: var(--emerald); text-shadow: 0 0 24px rgba(16, 185, 129, 0.9); }
+.lose-glow { color: var(--rose); text-shadow: 0 0 24px rgba(244, 63, 94, 0.9); }
+
+.game-title {
+  font-size: 28px;
+  letter-spacing: 2px;
+  font-weight: 800;
