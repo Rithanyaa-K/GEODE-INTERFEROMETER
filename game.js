@@ -712,3 +712,68 @@
       ctx.stroke();
       ctx.restore();
     }
+
+    if (!state.level) return;
+    const lvl = state.level;
+
+    // 2. Channels
+    for (const ch of lvl.channels) {
+      const a = lvl.nodes[ch.from];
+      const b = lvl.nodes[ch.to];
+      const open = isChannelOpen(ch);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      if (!open) {
+        ctx.setLineDash([6, 8]);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+        ctx.lineWidth = 3;
+      } else if (ch.cyanOnly) {
+        ctx.setLineDash([8, 6]);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+        ctx.lineWidth = 4;
+      } else {
+        ctx.strokeStyle = state.resShieldTimer > 0
+          ? 'rgba(16, 185, 129, 0.42)'
+          : 'rgba(148, 163, 184, 0.28)';
+        ctx.lineWidth = 7;
+      }
+      ctx.stroke();
+
+      // Inner luminous core line
+      if (open && !ch.cyanOnly) {
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 3. Resonant Crystal Shards
+    for (const sh of lvl.shards) {
+      const st = state.shardStates[sh.id] || getShardState(sh);
+      ctx.save();
+      // Danger radius
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, sh.radius, 0, Math.PI * 2);
+      if (st.active) {
+        ctx.fillStyle = state.resShieldTimer > 0
+          ? 'rgba(16, 185, 129, 0.08)'
+          : 'rgba(244, 63, 94, 0.16)';
+        ctx.strokeStyle = state.resShieldTimer > 0 ? '#10b981' : '#f43f5e';
+        ctx.lineWidth = 2;
+      } else if (st.warning) {
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.10)';
+        ctx.strokeStyle = '#f59e0b';
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 1.5;
+      } else {
+        ctx.fillStyle = 'rgba(100, 116, 139, 0.06)';
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.lineWidth = 1;
+      }
+      ctx.fill();
+      ctx.stroke();
+      ctx.setLineDash([]);
