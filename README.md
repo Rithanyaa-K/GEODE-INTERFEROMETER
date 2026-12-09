@@ -24,3 +24,11 @@ A 2D HTML5 Canvas strategy puzzle game set inside luminous crystalline geode cav
   - `Enter`: Move splitter to cursor or rotate
   - `Space`: Rotate selected splitter
   - `Tab`: Cycle through splitters
+  - `1` / `2` / `3`: Activate Special Crystal Actions
+  - `H`: Toggle Hint
+  - `R`: Instant Restart
+  - `P` / `Esc`: Pause
+  - `M`: Toggle Audio
+
+## Running Locally
+Open `index.html` directly in any modern browser, or serve the folder with any static HTTP server.
