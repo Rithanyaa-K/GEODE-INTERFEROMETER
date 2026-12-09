@@ -127,3 +127,45 @@ window.GEODE_LEVELS = [
       { id: 'T2', node: 'T2', ripplePhase: 2, mode: 'single', label: 'Ripple 180°' }
     ],
     barriers: [
+      { id: 'BR1', node: 'B1', color: 'red', period: 4.5, activeRatio: 0.45, offset: 0.0 },
+      { id: 'BR2', node: 'B2', color: 'amber', period: 4.2, activeRatio: 0.35, offset: 0.4 }
+    ],
+    shards: []
+  },
+
+  // LEVEL 4 – Cyan Reflection
+  {
+    id: 4,
+    name: 'Cyan Reflection',
+    subtitle: 'Cyan barriers redirect waves into alternate channels. Plan the bounce!',
+    hint: 'Send the wave through Cyan Barrier C1 when active to bounce it toward S3, then rotate S3 to +90° to cancel T1.',
+    maxMoves: null,
+    startEnergy: 55,
+    instabilityRate: 0,
+    nodes: {
+      E1: { x: 100, y: 180, type: 'emitter' },
+      S1: { x: 310, y: 180, type: 'socket', label: 'S1' },
+      C1: { x: 540, y: 180, type: 'node' },
+      S2: { x: 760, y: 180, type: 'socket', label: 'S2' },
+      S3: { x: 540, y: 420, type: 'socket', label: 'S3' },
+      T1: { x: 870, y: 420, type: 'target' },
+      T2: { x: 870, y: 180, type: 'target' }
+    },
+    channels: [
+      { from: 'E1', to: 'S1' },
+      { from: 'S1', to: 'C1' },
+      { from: 'C1', to: 'S2' },
+      { from: 'C1', to: 'S3', cyanOnly: true },
+      { from: 'S2', to: 'T2' },
+      { from: 'S3', to: 'T1' }
+    ],
+    emitters: [
+      { id: 'E1', node: 'E1', phase: 1, interval: 2.0, speed: 210, energy: 25 }
+    ],
+    splitters: [
+      { id: 'SP1', socket: 'S1', rot: 1 },
+      { id: 'SP2', socket: 'S3', rot: 0 }
+    ],
+    targets: [
+      { id: 'T1', node: 'T1', ripplePhase: 0, mode: 'single', label: 'Ripple 0°' },
+      { id: 'T2', node: 'T2', ripplePhase: 2, mode: 'single', label: 'Ripple 180°' }
