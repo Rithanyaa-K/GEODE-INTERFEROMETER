@@ -647,3 +647,68 @@
     hudPhase.textContent = sp ? `+${PHASE_LABELS[sp.rot]}` : '—';
 
     if (lvl.barriers.length === 0) {
+      hudBarrier.textContent = 'None';
+    } else {
+      const b = lvl.barriers[0];
+      const bst = getBarrierState(b);
+      hudBarrier.textContent = `${b.color.toUpperCase()} ${bst.open ? 'OPEN' : 'LOCK'}`;
+    }
+
+    // Special Buttons
+    updateSpecialBtn('act-phase-lock', 'cd-phase-lock', 25, state.phaseLockCd, state.phaseLockTimer > 0);
+    updateSpecialBtn('act-facet-shift', 'cd-facet-shift', 30, state.facetShiftCd, state.facetShiftArmed);
+    updateSpecialBtn('act-res-shield', 'cd-res-shield', 35, state.resShieldCd, state.resShieldTimer > 0);
+  }
+
+  function updateSpecialBtn(btnId, cdId, cost, cd, active) {
+    const btn = document.getElementById(btnId);
+    const cdEl = document.getElementById(cdId);
+    btn.disabled = cd > 0 || state.energy < cost;
+    btn.classList.toggle('active-buff', active);
+    if (cd > 0) {
+      cdEl.textContent = `${Math.ceil(cd)}s`;
+      cdEl.classList.remove('hidden');
+    } else {
+      cdEl.classList.add('hidden');
+    }
+  }
+
+  // Rendering (Strictly 2D Canvas)
+  function render() {
+    ctx.clearRect(0, 0, 1000, 600);
+
+    // 1. Geode Cavern Background
+    const grad = ctx.createRadialGradient(500, 300, 60, 500, 300, 580);
+    grad.addColorStop(0, '#111936');
+    grad.addColorStop(0.6, '#090e21');
+    grad.addColorStop(1, '#04060e');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1000, 600);
+
+    // Subtle cavern grid
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.045)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= 1000; x += 50) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 600); ctx.stroke();
+    }
+    for (let y = 0; y <= 600; y += 50) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1000, y); ctx.stroke();
+    }
+
+    // Decorative Background Quartz Clusters
+    for (const c of state.bgCrystals) {
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.ang);
+      ctx.fillStyle = c.col;
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+      ctx.beginPath();
+      ctx.moveTo(0, -c.size);
+      ctx.lineTo(c.size * 0.45, 0);
+      ctx.lineTo(0, c.size * 0.7);
+      ctx.lineTo(-c.size * 0.45, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
