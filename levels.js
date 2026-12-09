@@ -84,3 +84,46 @@ window.GEODE_LEVELS = [
       { id: 'T2', node: 'T2', ripplePhase: 0, mode: 'single', label: 'Ripple 0°' }
     ],
     barriers: [],
+    shards: []
+  },
+
+  // LEVEL 3 – Quartz Timing
+  {
+    id: 3,
+    name: 'Quartz Timing',
+    subtitle: 'Observe Red and Amber barrier cycles to slip waves through safely.',
+    hint: 'Red blocks when lit; Amber opens only briefly! Align SP1 at S2 (+180°) and use Phase Lock (1) if you want to freeze barrier timing.',
+    maxMoves: null,
+    startEnergy: 60,
+    instabilityRate: 0,
+    nodes: {
+      E1: { x: 100, y: 300, type: 'emitter' },
+      S1: { x: 280, y: 300, type: 'socket', label: 'S1' },
+      S2: { x: 480, y: 180, type: 'socket', label: 'S2' },
+      S3: { x: 480, y: 420, type: 'socket', label: 'S3' },
+      B1: { x: 670, y: 180, type: 'node' },
+      B2: { x: 670, y: 420, type: 'node' },
+      T1: { x: 880, y: 180, type: 'target' },
+      T2: { x: 880, y: 420, type: 'target' }
+    },
+    channels: [
+      { from: 'E1', to: 'S1' },
+      { from: 'S1', to: 'S2' },
+      { from: 'S1', to: 'S3' },
+      { from: 'S2', to: 'B1' },
+      { from: 'B1', to: 'T1' },
+      { from: 'S3', to: 'B2' },
+      { from: 'B2', to: 'T2' }
+    ],
+    emitters: [
+      { id: 'E1', node: 'E1', phase: 0, interval: 2.0, speed: 205, energy: 25 }
+    ],
+    splitters: [
+      { id: 'SP1', socket: 'S1', rot: 0 },
+      { id: 'SP2', socket: 'S3', rot: 1 }
+    ],
+    targets: [
+      { id: 'T1', node: 'T1', ripplePhase: 0, mode: 'single', label: 'Ripple 0°' },
+      { id: 'T2', node: 'T2', ripplePhase: 2, mode: 'single', label: 'Ripple 180°' }
+    ],
+    barriers: [
