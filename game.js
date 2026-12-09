@@ -1231,3 +1231,67 @@
   function toggleHint() {
     if (!state.level) return;
     hintText.textContent = state.level.hint;
+    hintBanner.classList.toggle('hidden');
+  }
+
+  function toggleAudio() {
+    const on = window.GeodeAudio.toggle();
+    document.getElementById('btn-sound').textContent = on ? '🔊' : '🔇';
+  }
+
+  // Wire Buttons
+  document.getElementById('btn-play').addEventListener('click', () => {
+    const nextIdx = Math.min(9, Math.max(0, save.unlockedLevel - 1));
+    startLevel(nextIdx);
+  });
+  document.getElementById('btn-levels').addEventListener('click', showLevelSelect);
+  document.getElementById('btn-how').addEventListener('click', () => {
+    hideAllOverlays();
+    overlayHow.classList.remove('hidden');
+  });
+  document.getElementById('btn-levels-back').addEventListener('click', showMenu);
+  document.getElementById('btn-how-back').addEventListener('click', showMenu);
+  document.getElementById('btn-reset-progress').addEventListener('click', () => {
+    save = { unlockedLevel: 1, completed: {}, totalScore: 0 };
+    writeSave();
+    showLevelSelect();
+  });
+
+  document.getElementById('btn-hint').addEventListener('click', toggleHint);
+  document.getElementById('hint-close').addEventListener('click', () => hintBanner.classList.add('hidden'));
+  document.getElementById('btn-sound').addEventListener('click', toggleAudio);
+  document.getElementById('btn-pause').addEventListener('click', pauseGame);
+  document.getElementById('btn-restart').addEventListener('click', () => startLevel(state.levelIdx));
+  document.getElementById('btn-menu').addEventListener('click', showMenu);
+
+  document.getElementById('btn-resume').addEventListener('click', resumeGame);
+  document.getElementById('btn-pause-restart').addEventListener('click', () => startLevel(state.levelIdx));
+  document.getElementById('btn-pause-levels').addEventListener('click', showLevelSelect);
+  document.getElementById('btn-pause-menu').addEventListener('click', showMenu);
+
+  document.getElementById('btn-next-level').addEventListener('click', () => {
+    if (state.levelIdx < 9) startLevel(state.levelIdx + 1);
+  });
+  document.getElementById('btn-win-replay').addEventListener('click', () => startLevel(state.levelIdx));
+  document.getElementById('btn-win-menu').addEventListener('click', showMenu);
+
+  document.getElementById('btn-lose-restart').addEventListener('click', () => startLevel(state.levelIdx));
+  document.getElementById('btn-lose-levels').addEventListener('click', showLevelSelect);
+  document.getElementById('btn-lose-menu').addEventListener('click', showMenu);
+
+  // Action Bar Buttons
+  document.getElementById('act-rotate').addEventListener('click', rotateSelectedSplitter);
+  document.getElementById('act-cycle').addEventListener('click', cycleSplitter);
+  document.getElementById('act-phase-lock').addEventListener('click', activatePhaseLock);
+  document.getElementById('act-facet-shift').addEventListener('click', activateFacetShift);
+  document.getElementById('act-res-shield').addEventListener('click', activateResonanceShield);
+
+  // Expose minimal test hook for automated verification if needed
+  window.__GEODE_DEBUG__ = {
+    startLevel,
+    getState: () => state
+  };
+
+  showMenu();
+  requestAnimationFrame(loop);
+})();
