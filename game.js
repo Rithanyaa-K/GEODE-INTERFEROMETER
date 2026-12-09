@@ -1101,3 +1101,68 @@
       toggleHint();
       return;
     }
+    if (key === 'm') {
+      toggleAudio();
+      return;
+    }
+    if (key === ' ') {
+      e.preventDefault();
+      rotateSelectedSplitter();
+      return;
+    }
+    if (key === 'tab') {
+      e.preventDefault();
+      cycleSplitter();
+      return;
+    }
+    if (key === '1') { activatePhaseLock(); return; }
+    if (key === '2') { activateFacetShift(); return; }
+    if (key === '3') { activateResonanceShield(); return; }
+
+    if (key === 'enter') {
+      if (state.cursorNodeId) {
+        const sp = getSplitterAt(state.cursorNodeId);
+        if (sp) {
+          state.selectedSplitterId = sp.id;
+          rotateSelectedSplitter();
+        } else {
+          moveSelectedSplitterTo(state.cursorNodeId);
+        }
+      }
+      return;
+    }
+
+    // Directional cursor navigation between sockets
+    const dirMap = {
+      arrowright: [1, 0], d: [1, 0],
+      arrowleft: [-1, 0], a: [-1, 0],
+      arrowdown: [0, 1], s: [0, 1],
+      arrowup: [0, -1], w: [0, -1]
+    };
+    if (dirMap[key]) {
+      e.preventDefault();
+      moveCursorInDirection(dirMap[key][0], dirMap[key][1]);
+    }
+  });
+
+  function moveCursorInDirection(dx, dy) {
+    const sockets = getSocketIds();
+    if (sockets.length === 0) return;
+    const cur = state.level.nodes[state.cursorNodeId || sockets[0]];
+    let best = null;
+    let bestScore = Infinity;
+
+    for (const sid of sockets) {
+      if (sid === state.cursorNodeId) continue;
+      const n = state.level.nodes[sid];
+      const vx = n.x - cur.x;
+      const vy = n.y - cur.y;
+      const dot = vx * dx + vy * dy;
+      if (dot > 10) {
+        const dist = Math.hypot(vx, vy);
+        if (dist < bestScore) {
+          bestScore = dist;
+          best = sid;
+        }
+      }
+    }
