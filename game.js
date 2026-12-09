@@ -193,3 +193,68 @@
       const active = cycle < b.activeRatio;
       return { active, open: true, cycle };
     }
+    return { active: false, open: true, cycle };
+  }
+
+  function getShardState(sh) {
+    const cycle = ((state.phaseTime / sh.period) + (sh.offset || 0)) % 1;
+    const active = cycle < sh.activeRatio;
+    const warning = !active && cycle > 0.82;
+    let x = sh.x;
+    let y = sh.y;
+    if (sh.movePath && sh.movePath.length >= 2) {
+      const p0 = sh.movePath[0];
+      const p1 = sh.movePath[1];
+      const pingpong = (Math.sin(state.elapsed * (sh.moveSpeed || 0.5) * Math.PI) + 1) * 0.5;
+      x = p0.x + (p1.x - p0.x) * pingpong;
+      y = p0.y + (p1.y - p0.y) * pingpong;
+    }
+    return { active, warning, cycle, x, y };
+  }
+
+  function getSplitterAt(nodeId) {
+    return state.splitters.find(s => s.socket === nodeId) || null;
+  }
+
+  function getSelectedSplitter() {
+    return state.splitters.find(s => s.id === state.selectedSplitterId) || null;
+  }
+
+  function getSocketIds() {
+    return Object.keys(state.level.nodes).filter(id => state.level.nodes[id].type === 'socket');
+  }
+
+  // Player Actions
+  function rotateSelectedSplitter() {
+    if (state.screen !== 'playing') return;
+    const sp = getSelectedSplitter();
+    if (!sp) return;
+    sp.rot = (sp.rot + 1) % 4;
+    window.GeodeAudio.playRotate(sp.rot);
+    const node = state.level.nodes[sp.socket];
+    spawnParticles(node.x, node.y, PHASE_COLORS[sp.rot], 10);
+    setTicker(`Rotated ${sp.id} at ${sp.socket} to phase shift +${PHASE_LABELS[sp.rot]}.`);
+    updateHUD();
+  }
+
+  function moveSelectedSplitterTo(targetSocketId) {
+    if (state.screen !== 'playing') return false;
+    const sp = getSelectedSplitter();
+    if (!sp || sp.socket === targetSocketId) return false;
+    if (getSplitterAt(targetSocketId)) {
+      setTicker(`Socket ${targetSocketId} is already occupied!`);
+      return false;
+    }
+
+    if (!state.facetShiftArmed && state.movesLeft !== null) {
+      if (state.movesLeft <= 0) {
+        setTicker('No splitter moves remaining! Rotate existing splitters or press R to restart.');
+        window.GeodeAudio.playBarrierBlock();
+        return false;
+      }
+      state.movesLeft--;
+    }
+
+    if (state.facetShiftArmed) {
+      state.facetShiftArmed = false;
+      state.energy -= 30;
