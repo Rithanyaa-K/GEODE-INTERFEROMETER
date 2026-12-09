@@ -81,3 +81,18 @@ class GeodeAudio {
   playRotate(phase = 0) {
     const base = [440, 523.25, 659.25, 783.99][phase % 4];
     this.playTone(base, 0.12, 'sine', 0.12, base * 1.12);
+  }
+
+  playSelect() {
+    this.playTone(620, 0.07, 'sine', 0.08);
+  }
+
+  playCancelSuccess() {
+    this.playTone(523.25, 0.22, 'sine', 0.14);
+    setTimeout(() => this.playTone(659.25, 0.24, 'sine', 0.13), 65);
+    setTimeout(() => this.playTone(1046.5, 0.35, 'triangle', 0.12), 130);
+  }
+
+  playBarrierBlock() {
+    this.playTone(180, 0.16, 'sawtooth', 0.08, 110);
+  }
