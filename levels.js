@@ -384,3 +384,45 @@ window.GEODE_LEVELS = [
     subtitle: 'Cancel 3 destructive ripples before the cavern storm fills Instability!',
     hint: 'Use Resonance Shield (3) when shards flare, and Phase Lock (1) to align the Amber & Red barriers.',
     maxMoves: null,
+    startEnergy: 75,
+    instabilityRate: 0.75,
+    nodes: {
+      E1: { x: 90, y: 170, type: 'emitter' },
+      E2: { x: 90, y: 430, type: 'emitter' },
+      S1: { x: 270, y: 170, type: 'socket', label: 'S1' },
+      S2: { x: 270, y: 430, type: 'socket', label: 'S2' },
+      B1: { x: 460, y: 170, type: 'node' },
+      C1: { x: 460, y: 300, type: 'node' },
+      B2: { x: 460, y: 430, type: 'node' },
+      S3: { x: 660, y: 300, type: 'socket', label: 'S3' },
+      T1: { x: 880, y: 120, type: 'target' },
+      T2: { x: 880, y: 300, type: 'target' },
+      T3: { x: 880, y: 480, type: 'target' }
+    },
+    channels: [
+      { from: 'E1', to: 'S1' },
+      { from: 'S1', to: 'B1' },
+      { from: 'S1', to: 'C1' },
+      { from: 'B1', to: 'T1' },
+      { from: 'E2', to: 'S2' },
+      { from: 'S2', to: 'C1' },
+      { from: 'S2', to: 'B2' },
+      { from: 'B2', to: 'T3' },
+      { from: 'C1', to: 'S3' },
+      { from: 'C1', to: 'T2', cyanOnly: true },
+      { from: 'S3', to: 'T2' },
+      { from: 'S3', to: 'T1' },
+      { from: 'S3', to: 'T3' }
+    ],
+    emitters: [
+      { id: 'E1', node: 'E1', phase: 0, interval: 1.9, speed: 230, energy: 25 },
+      { id: 'E2', node: 'E2', phase: 2, interval: 2.1, speed: 230, energy: 25 }
+    ],
+    splitters: [
+      { id: 'SP1', socket: 'S1', rot: 2 },
+      { id: 'SP2', socket: 'S2', rot: 0 },
+      { id: 'SP3', socket: 'S3', rot: 1 }
+    ],
+    targets: [
+      { id: 'T1', node: 'T1', ripplePhase: 0, mode: 'single', label: 'Ripple 0°' },
+      { id: 'T2', node: 'T2', ripplePhase: 1, mode: 'single', label: 'Ripple 90°' },
