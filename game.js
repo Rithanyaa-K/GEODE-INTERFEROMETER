@@ -128,3 +128,68 @@
     state.targetStates = {};
     state.barrierStates = {};
     state.shardStates = {};
+    state.coreCharging = false;
+    state.coreCharge = 0;
+    state.phaseLockTimer = 0;
+    state.phaseLockCd = 0;
+    state.facetShiftArmed = false;
+    state.facetShiftCd = 0;
+    state.resShieldTimer = 0;
+    state.resShieldCd = 0;
+
+    state.splitters = lvl.splitters.map(s => ({
+      id: s.id,
+      socket: s.socket,
+      rot: s.rot
+    }));
+    state.selectedSplitterId = state.splitters[0] ? state.splitters[0].id : null;
+    state.cursorNodeId = state.splitters[0] ? state.splitters[0].socket : null;
+
+    lvl.emitters.forEach((em, i) => {
+      state.emitterTimers[em.id] = i * 0.4;
+    });
+
+    lvl.targets.forEach(t => {
+      state.targetStates[t.id] = {
+        cleared: false,
+        pulse: 0,
+        recentWave: null
+      };
+    });
+
+    state.energyOrb = lvl.energyOrb ? { ...lvl.energyOrb, collected: false } : null;
+
+    hideAllOverlays();
+    hintBanner.classList.add('hidden');
+    hud.classList.remove('hidden');
+    actionBar.classList.remove('hidden');
+
+    window.GeodeAudio.startAmbient();
+    setTicker(`Level ${lvl.id}: ${lvl.name} — ${lvl.subtitle}`);
+    updateHUD();
+  }
+
+  function setTicker(msg) {
+    statusTicker.textContent = msg;
+  }
+
+  // Channel & Node Helpers
+  function isChannelOpen(ch) {
+    if (!ch.shiftPeriod) return true;
+    const t = ((state.phaseTime / ch.shiftPeriod) + (ch.shiftOffset || 0)) % 1;
+    return t < 0.58;
+  }
+
+  function getBarrierState(b) {
+    const cycle = ((state.phaseTime / b.period) + (b.offset || 0)) % 1;
+    if (b.color === 'red') {
+      return { active: cycle < b.activeRatio, open: cycle >= b.activeRatio, cycle };
+    }
+    if (b.color === 'amber') {
+      const open = cycle >= (1 - b.activeRatio);
+      return { active: !open, open, cycle };
+    }
+    if (b.color === 'cyan') {
+      const active = cycle < b.activeRatio;
+      return { active, open: true, cycle };
+    }
