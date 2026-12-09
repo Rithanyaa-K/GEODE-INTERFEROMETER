@@ -7,3 +7,12 @@ A 2D HTML5 Canvas strategy puzzle game set inside luminous crystalline geode cav
 - **Quartz Wave-Splitters**: Move splitters between sockets and rotate facets to shift wave phases (`0°`, `90°`, `180°`, `270°`).
 - **Wave Interference & Cancellation**: Cancel destructive ripples by matching opposite phases (`+180°`) or dual-wave interference (`Δ180°`).
 - **Three Color Barriers**:
+  - **Red**: Blocks waves while active.
+  - **Amber**: Opens only during a brief timing window.
+  - **Cyan**: Redirects waves into an alternate channel when active.
+- **Resonant Crystal Shards**: Cycling and patrolling hazards that spike cavern instability.
+- **Special Crystal Actions**:
+  - `1` **Phase Lock**: Freeze barrier and shard cycles temporarily.
+  - `2` **Facet Shift**: Teleport the selected splitter to any open socket.
+  - `3` **Resonance Shield**: Protect channels from active crystal shards.
+- **Audio & Persistence**: Synthesized Web Audio sound effects/ambient drone and `localStorage` level progress saving.
