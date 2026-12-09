@@ -842,3 +842,68 @@
         ctx.arc(0, 0, 22, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
+
+        ctx.fillStyle = col;
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(PHASE_LABELS[em ? em.phase : 0], 0, 4);
+        ctx.restore();
+      } else if (n.type === 'target') {
+        const t = lvl.targets.find(tg => tg.node === id);
+        const ts = state.targetStates[t.id];
+        ctx.save();
+        ctx.translate(n.x, n.y);
+
+        if (ts.cleared) {
+          ctx.beginPath();
+          ctx.arc(0, 0, 24, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 3;
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#10b981';
+          ctx.font = 'bold 16px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('✓', 0, 6);
+        } else {
+          const pulse = 24 + Math.sin(state.elapsed * 5) * 4;
+          ctx.beginPath();
+          ctx.arc(0, 0, pulse, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(244, 63, 94, 0.55)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, 21, 0, Math.PI * 2);
+          ctx.fillStyle = '#1e1b2e';
+          ctx.strokeStyle = '#f43f5e';
+          ctx.lineWidth = 3;
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 10px sans-serif';
+          ctx.textAlign = 'center';
+          if (t.mode === 'single') {
+            const need = (t.ripplePhase + 2) % 4;
+            ctx.fillText(`Need ${PHASE_LABELS[need]}`, 0, 4);
+          } else {
+            ctx.fillText('Dual Δ180°', 0, 4);
+          }
+        }
+        ctx.restore();
+      } else if (n.type === 'core') {
+        ctx.save();
+        ctx.translate(n.x, n.y);
+        const r = 26 + (state.coreCharging ? Math.sin(state.elapsed * 10) * 5 : 0);
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fillStyle = state.coreCharging ? 'rgba(251, 191, 36, 0.35)' : 'rgba(56, 189, 248, 0.14)';
+        ctx.strokeStyle = state.coreCharging ? '#fbbf24' : '#38bdf8';
+        ctx.lineWidth = 3;
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'center';
