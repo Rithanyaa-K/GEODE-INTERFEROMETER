@@ -323,3 +323,67 @@
   function spawnParticles(x, y, color, count = 16) {
     for (let i = 0; i < count; i++) {
       const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+      const spd = 40 + Math.random() * 110;
+      state.particles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: 0.5 + Math.random() * 0.45,
+        maxLife: 0.95,
+        color,
+        size: 2 + Math.random() * 3
+      });
+    }
+  }
+
+  // Wave Spawning & Simulation
+  function spawnWave(fromNode, toNode, phase, speed, energy) {
+    const nFrom = state.level.nodes[fromNode];
+    const nTo = state.level.nodes[toNode];
+    if (!nFrom || !nTo) return;
+    state.waves.push({
+      fromNode,
+      toNode,
+      x: nFrom.x,
+      y: nFrom.y,
+      progress: 0,
+      speed,
+      phase: ((phase % 4) + 4) % 4,
+      energy,
+      hitShards: new Set()
+    });
+  }
+
+  function updateSimulation(dt) {
+    if (state.screen !== 'playing') return;
+    const lvl = state.level;
+    state.elapsed += dt;
+
+    if (state.phaseLockTimer > 0) {
+      state.phaseLockTimer = Math.max(0, state.phaseLockTimer - dt);
+    } else {
+      state.phaseTime += dt;
+    }
+
+    if (state.phaseLockCd > 0) state.phaseLockCd = Math.max(0, state.phaseLockCd - dt);
+    if (state.facetShiftCd > 0) state.facetShiftCd = Math.max(0, state.facetShiftCd - dt);
+    if (state.resShieldTimer > 0) state.resShieldTimer = Math.max(0, state.resShieldTimer - dt);
+    if (state.resShieldCd > 0) state.resShieldCd = Math.max(0, state.resShieldCd - dt);
+
+    // Passive instability (Levels 7-10)
+    if (lvl.instabilityRate > 0 && !state.coreCharging) {
+      state.instability = Math.min(100, state.instability + lvl.instabilityRate * dt);
+    }
+
+    // Moving energy orb (Level 4)
+    if (state.energyOrb && !state.energyOrb.collected) {
+      state.energyOrbPos.x = state.energyOrb.x + Math.sin(state.elapsed * 1.6) * 45;
+      state.energyOrbPos.y = state.energyOrb.y + Math.cos(state.elapsed * 1.2) * 35;
+    }
+
+    // Emitters
+    lvl.emitters.forEach(em => {
+      state.emitterTimers[em.id] -= dt;
+      if (state.emitterTimers[em.id] <= 0) {
+        state.emitterTimers[em.id] = em.interval;
+        const outgoing = lvl.channels.filter(c => c.from === em.node && isChannelOpen(c));
