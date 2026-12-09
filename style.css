@@ -101,3 +101,53 @@ html, body {
   display: flex;
   gap: 16px;
   flex: 1;
+  max-width: 420px;
+}
+
+.meter-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meter-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.meter-label { color: var(--text-dim); }
+.meter-num.cyan { color: var(--cyan); }
+.meter-num.rose { color: var(--rose); }
+
+.meter-track {
+  height: 8px;
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.meter-fill {
+  height: 100%;
+  transition: width 0.2s ease;
+  border-radius: 999px;
+}
+
+.energy-fill {
+  background: linear-gradient(90deg, #0284c7, #38bdf8, #a855f7);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+}
+
+.instab-fill {
+  background: linear-gradient(90deg, #f59e0b, #f43f5e);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.6);
+}
+
+.hud-status {
+  display: flex;
+  gap: 8px;
+}
