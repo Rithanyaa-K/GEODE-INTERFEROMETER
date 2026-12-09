@@ -387,3 +387,68 @@
       if (state.emitterTimers[em.id] <= 0) {
         state.emitterTimers[em.id] = em.interval;
         const outgoing = lvl.channels.filter(c => c.from === em.node && isChannelOpen(c));
+        const emitPhase = em.phaseCycle
+          ? (em.phase + Math.floor(state.elapsed / 5)) % 4
+          : em.phase;
+        outgoing.forEach(ch => {
+          spawnWave(em.node, ch.to, emitPhase, em.speed, em.energy);
+        });
+      }
+    });
+
+    // Update Shards cache
+    lvl.shards.forEach(sh => {
+      state.shardStates[sh.id] = getShardState(sh);
+    });
+
+    // Update Waves
+    const remainingWaves = [];
+    for (const w of state.waves) {
+      const nFrom = lvl.nodes[w.fromNode];
+      const nTo = lvl.nodes[w.toNode];
+      const dx = nTo.x - nFrom.x;
+      const dy = nTo.y - nFrom.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      w.progress += (w.speed * dt) / dist;
+      w.x = nFrom.x + dx * Math.min(1, w.progress);
+      w.y = nFrom.y + dy * Math.min(1, w.progress);
+
+      // Check Energy Orb pickup
+      if (state.energyOrb && !state.energyOrb.collected) {
+        if (Math.hypot(w.x - state.energyOrbPos.x, w.y - state.energyOrbPos.y) < state.energyOrb.radius + 10) {
+          state.energyOrb.collected = true;
+          state.energy = Math.min(state.maxEnergy, state.energy + 30);
+          state.score += 100;
+          spawnParticles(state.energyOrbPos.x, state.energyOrbPos.y, '#38bdf8', 18);
+          window.GeodeAudio.playSpecial();
+          setTicker('Harvested Crystal Energy Orb (+30 Energy, +100 Score)!');
+        }
+      }
+
+      // Check Resonant Crystal Shards
+      if (state.resShieldTimer <= 0) {
+        for (const sh of lvl.shards) {
+          const st = state.shardStates[sh.id];
+          if (st.active && !w.hitShards.has(sh.id)) {
+            if (Math.hypot(w.x - st.x, w.y - st.y) <= sh.radius) {
+              w.hitShards.add(sh.id);
+              state.instability = Math.min(100, state.instability + 12);
+              spawnParticles(w.x, w.y, '#f43f5e', 14);
+              window.GeodeAudio.playShardHit();
+              setTicker('Warning! Wave struck active Resonant Shard (+12% Instability)!');
+            }
+          }
+        }
+      }
+
+      if (w.progress >= 1) {
+        handleWaveArrival(w);
+      } else {
+        remainingWaves.push(w);
+      }
+    }
+    state.waves = remainingWaves;
+
+    // Update Particles
+    state.particles = state.particles.filter(p => {
+      p.x += p.vx * dt;
