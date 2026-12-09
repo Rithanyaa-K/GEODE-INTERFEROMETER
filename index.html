@@ -191,3 +191,35 @@
         <div class="panel small-panel lose-panel">
           <div class="crystal-emblem lose-glow">⚠</div>
           <h2 id="lose-title">Resonance Overload!</h2>
+          <p id="lose-reason">Cavern instability reached critical levels.</p>
+          <div class="menu-buttons">
+            <button id="btn-lose-restart" class="primary-btn">Instant Restart (R)</button>
+            <button id="btn-lose-levels" class="secondary-btn">Level Select</button>
+            <button id="btn-lose-menu" class="secondary-btn">Main Menu</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer id="action-bar" class="action-bar hidden">
+      <div class="action-group">
+        <button id="act-rotate" class="action-btn" title="Rotate Selected Splitter (Space)">
+          <span class="key-tag">Space</span>
+          <span class="act-name">Rotate Facet</span>
+        </button>
+        <button id="act-cycle" class="action-btn" title="Next Splitter (Tab)">
+          <span class="key-tag">Tab</span>
+          <span class="act-name">Next Splitter</span>
+        </button>
+      </div>
+
+      <div class="action-group specials">
+        <button id="act-phase-lock" class="special-btn" title="Freeze wave & barrier phase timing (1)">
+          <span class="key-tag">1</span>
+          <div class="spec-info">
+            <span class="act-name">Phase Lock</span>
+            <span class="act-cost">25 Energy</span>
+          </div>
+          <span id="cd-phase-lock" class="cd-badge hidden">0s</span>
+        </button>
