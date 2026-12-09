@@ -582,3 +582,68 @@
     }
 
     triggerWin();
+  }
+
+  function triggerWin() {
+    state.screen = 'win';
+    const isGrand = state.level.id === 10;
+    const bonus = Math.round((100 - state.instability) * 5 + state.energy * 3);
+    state.score += bonus;
+
+    // Save progress
+    const lvlId = state.level.id;
+    const prevBest = save.completed[lvlId] ? save.completed[lvlId].bestScore : 0;
+    save.completed[lvlId] = { bestScore: Math.max(prevBest, state.score) };
+    if (lvlId >= save.unlockedLevel && lvlId < 10) {
+      save.unlockedLevel = lvlId + 1;
+    }
+    save.totalScore = Object.values(save.completed).reduce((acc, c) => acc + c.bestScore, 0);
+    writeSave();
+
+    window.GeodeAudio.playWin(isGrand);
+
+    document.getElementById('win-title').textContent = isGrand
+      ? 'THE GRAND GEODE CORE AWAKENS!'
+      : 'Harmonic Cancellation Complete!';
+    document.getElementById('win-subtitle').textContent = isGrand
+      ? 'You mastered all 10 crystalline chambers and stabilized the Geode!'
+      : `Chamber ${lvlId} stabilized (+${bonus} efficiency bonus).`;
+    document.getElementById('win-score').textContent = state.score;
+    document.getElementById('win-total-score').textContent = save.totalScore;
+    document.getElementById('win-instab').textContent = `${Math.round(state.instability)}%`;
+
+    const nextBtn = document.getElementById('btn-next-level');
+    nextBtn.style.display = lvlId < 10 ? 'block' : 'none';
+
+    overlayWin.classList.remove('hidden');
+  }
+
+  function triggerLose(reason) {
+    state.screen = 'lose';
+    window.GeodeAudio.playLose();
+    document.getElementById('lose-reason').textContent = reason;
+    overlayLose.classList.remove('hidden');
+  }
+
+  // HUD Update
+  function updateHUD() {
+    const lvl = state.level;
+    if (!lvl) return;
+    const clearedCount = lvl.targets.filter(t => state.targetStates[t.id].cleared).length;
+    hudLevel.textContent = `${lvl.id} / 10`;
+    hudLevelName.textContent = lvl.name;
+    hudObjectives.textContent = `Objectives: ${clearedCount} / ${lvl.targets.length}`;
+
+    hudEnergyVal.textContent = `${Math.round(state.energy)} / ${state.maxEnergy}`;
+    hudEnergyBar.style.width = `${(state.energy / state.maxEnergy) * 100}%`;
+
+    hudInstabVal.textContent = `${Math.round(state.instability)}%`;
+    hudInstabBar.style.width = `${state.instability}%`;
+
+    hudScore.textContent = state.score;
+    hudMoves.textContent = state.movesLeft === null ? '∞' : state.movesLeft;
+
+    const sp = getSelectedSplitter();
+    hudPhase.textContent = sp ? `+${PHASE_LABELS[sp.rot]}` : '—';
+
+    if (lvl.barriers.length === 0) {
