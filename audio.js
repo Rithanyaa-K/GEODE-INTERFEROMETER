@@ -64,3 +64,20 @@ class GeodeAudio {
     osc.frequency.setValueAtTime(freq, now);
     if (slideTo) {
       osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+    }
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  playMove() {
+    this.playTone(520, 0.1, 'triangle', 0.1, 680);
+  }
+
+  playRotate(phase = 0) {
+    const base = [440, 523.25, 659.25, 783.99][phase % 4];
+    this.playTone(base, 0.12, 'sine', 0.12, base * 1.12);
