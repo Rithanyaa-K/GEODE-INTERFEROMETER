@@ -907,3 +907,68 @@
         ctx.fillStyle = '#fff';
         ctx.font = 'bold 10px sans-serif';
         ctx.textAlign = 'center';
+        ctx.fillText('CORE', 0, 4);
+        ctx.restore();
+      }
+    }
+
+    // 6. Color Barriers
+    for (const b of lvl.barriers) {
+      const n = lvl.nodes[b.node];
+      const bst = getBarrierState(b);
+      ctx.save();
+      ctx.translate(n.x, n.y);
+      const colorMap = { red: '#f43f5e', amber: '#f59e0b', cyan: '#38bdf8' };
+      const col = colorMap[b.color];
+
+      ctx.beginPath();
+      ctx.arc(0, 0, 18, 0, Math.PI * 2);
+      ctx.fillStyle = bst.active ? col : 'rgba(15, 23, 42, 0.85)';
+      ctx.globalAlpha = bst.active ? 0.85 : 0.45;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Cycle progress arc
+      ctx.beginPath();
+      ctx.arc(0, 0, 23, -Math.PI / 2, -Math.PI / 2 + bst.cycle * Math.PI * 2);
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 9px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(b.color === 'amber' ? (bst.open ? 'OPEN' : 'WAIT') : (bst.active ? 'ON' : 'OFF'), 0, 3);
+      ctx.restore();
+    }
+
+    // 7. Quartz Wave-Splitters
+    for (const sp of state.splitters) {
+      const n = lvl.nodes[sp.socket];
+      const isSel = sp.id === state.selectedSplitterId;
+      const col = PHASE_COLORS[sp.rot];
+
+      ctx.save();
+      ctx.translate(n.x, n.y);
+      if (isSel) {
+        ctx.beginPath();
+        ctx.arc(0, 0, 27, 0, Math.PI * 2);
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      ctx.rotate((sp.rot * Math.PI) / 2);
+      ctx.fillStyle = col;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -16);
+      ctx.lineTo(14, 0);
+      ctx.lineTo(0, 16);
+      ctx.lineTo(-14, 0);
