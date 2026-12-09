@@ -972,3 +972,67 @@
       ctx.lineTo(14, 0);
       ctx.lineTo(0, 16);
       ctx.lineTo(-14, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Phase badge
+      ctx.save();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 10px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`+${PHASE_LABELS[sp.rot]}`, n.x, n.y - 24);
+      ctx.restore();
+    }
+
+    // 8. Active Waves
+    for (const w of state.waves) {
+      const col = PHASE_COLORS[w.phase];
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(w.x, w.y, 11, 0, Math.PI * 2);
+      ctx.fillStyle = col;
+      ctx.globalAlpha = 0.28;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      ctx.beginPath();
+      ctx.arc(w.x, w.y, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff';
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 3;
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = col;
+      ctx.font = 'bold 9px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(PHASE_LABELS[w.phase], w.x, w.y - 12);
+      ctx.restore();
+    }
+
+    // 9. Particles
+    for (const p of state.particles) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // Main Loop
+  let lastTime = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    updateSimulation(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+
+  // Mouse Input
+  function getCanvasCoords(e) {
