@@ -159,3 +159,35 @@
           <h2>Resonance Paused</h2>
           <p id="pause-level-info">Level 1 — First Reflection</p>
           <div class="menu-buttons">
+            <button id="btn-resume" class="primary-btn">Resume</button>
+            <button id="btn-pause-restart" class="secondary-btn">Restart Level</button>
+            <button id="btn-pause-levels" class="secondary-btn">Level Select</button>
+            <button id="btn-pause-menu" class="secondary-btn">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Level Complete / Victory Overlay -->
+      <section id="overlay-win" class="overlay hidden">
+        <div class="panel small-panel win-panel">
+          <div id="win-emblem" class="crystal-emblem win-glow">✦</div>
+          <h2 id="win-title">Harmonic Cancellation Complete!</h2>
+          <p id="win-subtitle">Channel stabilized and crystal energy harvested.</p>
+          <div class="win-stats">
+            <div><span>Level Score</span><strong id="win-score">0</strong></div>
+            <div><span>Total Score</span><strong id="win-total-score">0</strong></div>
+            <div><span>Instability</span><strong id="win-instab">0%</strong></div>
+          </div>
+          <div class="menu-buttons">
+            <button id="btn-next-level" class="primary-btn">Next Chamber &rarr;</button>
+            <button id="btn-win-replay" class="secondary-btn">Replay Level</button>
+            <button id="btn-win-menu" class="secondary-btn">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="overlay-lose" class="overlay hidden">
+        <div class="panel small-panel lose-panel">
+          <div class="crystal-emblem lose-glow">⚠</div>
+          <h2 id="lose-title">Resonance Overload!</h2>
