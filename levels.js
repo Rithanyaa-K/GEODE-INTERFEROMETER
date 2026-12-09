@@ -341,3 +341,46 @@ window.GEODE_LEVELS = [
       C1: { x: 600, y: 140, type: 'node' },
       S4: { x: 600, y: 300, type: 'socket', label: 'S4' },
       S5: { x: 600, y: 460, type: 'socket', label: 'S5' },
+      T1: { x: 880, y: 140, type: 'target' },
+      T2: { x: 880, y: 460, type: 'target' }
+    },
+    channels: [
+      { from: 'E1', to: 'S1' },
+      { from: 'S1', to: 'S2' },
+      { from: 'S1', to: 'S3' },
+      { from: 'S2', to: 'C1' },
+      { from: 'C1', to: 'T1' },
+      { from: 'C1', to: 'S4', cyanOnly: true },
+      { from: 'S3', to: 'S5' },
+      { from: 'S3', to: 'S4' },
+      { from: 'S4', to: 'T1' },
+      { from: 'S4', to: 'T2' },
+      { from: 'S5', to: 'T2' }
+    ],
+    emitters: [
+      { id: 'E1', node: 'E1', phase: 1, interval: 2.0, speed: 225, energy: 25 }
+    ],
+    splitters: [
+      { id: 'SP1', socket: 'S1', rot: 0 },
+      { id: 'SP2', socket: 'S2', rot: 1 },
+      { id: 'SP3', socket: 'S4', rot: 2 }
+    ],
+    targets: [
+      { id: 'T1', node: 'T1', ripplePhase: 0, mode: 'single', label: 'Ripple 0°' },
+      { id: 'T2', node: 'T2', ripplePhase: 2, mode: 'single', label: 'Ripple 180°' }
+    ],
+    barriers: [
+      { id: 'BC1', node: 'C1', color: 'cyan', period: 4.2, activeRatio: 0.5, offset: 0.2, redirectTo: 'S4' }
+    ],
+    shards: [
+      { id: 'SH1', x: 510, y: 300, radius: 75, period: 4.5, activeRatio: 0.5, offset: 0.0 }
+    ]
+  },
+
+  // LEVEL 9 – Resonance Storm
+  {
+    id: 9,
+    name: 'Resonance Storm',
+    subtitle: 'Cancel 3 destructive ripples before the cavern storm fills Instability!',
+    hint: 'Use Resonance Shield (3) when shards flare, and Phase Lock (1) to align the Amber & Red barriers.',
+    maxMoves: null,
