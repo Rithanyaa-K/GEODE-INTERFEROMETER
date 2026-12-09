@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geode Interferometer — 2D Crystal Strategy Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD -->
+    <header id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="hud-badge">
+          <span class="hud-label">LEVEL</span>
+          <span id="hud-level" class="hud-value">1 / 10</span>
+        </div>
+        <div class="hud-title-wrap">
+          <div id="hud-level-name" class="hud-level-name">First Reflection</div>
+          <div id="hud-objectives" class="hud-objectives">Objectives: 0 / 1</div>
+        </div>
+      </div>
+
+      <div class="hud-meters">
+        <div class="meter-box">
+          <div class="meter-header">
+            <span class="meter-label">CRYSTAL ENERGY</span>
+            <span id="hud-energy-val" class="meter-num cyan">50 / 100</span>
+          </div>
+          <div class="meter-track">
+            <div id="hud-energy-bar" class="meter-fill energy-fill" style="width: 50%"></div>
+          </div>
