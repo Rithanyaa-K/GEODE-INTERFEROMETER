@@ -1166,3 +1166,68 @@
         }
       }
     }
+    if (best) {
+      state.cursorNodeId = best;
+      window.GeodeAudio.playSelect();
+      setTicker(`Cursor on socket ${best}. Press Enter to move/rotate.`);
+    }
+  }
+
+  // UI & Overlay Management
+  function hideAllOverlays() {
+    overlayMenu.classList.add('hidden');
+    overlayLevels.classList.add('hidden');
+    overlayHow.classList.add('hidden');
+    overlayPause.classList.add('hidden');
+    overlayWin.classList.add('hidden');
+    overlayLose.classList.add('hidden');
+  }
+
+  function showMenu() {
+    state.screen = 'menu';
+    hud.classList.add('hidden');
+    actionBar.classList.add('hidden');
+    hideAllOverlays();
+    document.getElementById('menu-completed').textContent = `${Object.keys(save.completed).length} / 10`;
+    document.getElementById('menu-best-score').textContent = save.totalScore;
+    overlayMenu.classList.remove('hidden');
+  }
+
+  function showLevelSelect() {
+    hideAllOverlays();
+    const grid = document.getElementById('levels-grid');
+    grid.innerHTML = '';
+    window.GEODE_LEVELS.forEach((lvl, idx) => {
+      const unlocked = lvl.id <= save.unlockedLevel;
+      const comp = save.completed[lvl.id];
+      const card = document.createElement('button');
+      card.className = `level-card ${comp ? 'completed' : ''} ${unlocked ? '' : 'locked'}`;
+      card.innerHTML = `
+        <span class="lvl-num">LEVEL ${lvl.id} ${comp ? '✓' : (unlocked ? '' : '🔒')}</span>
+        <span class="lvl-name">${lvl.name}</span>
+        <span class="lvl-meta">${comp ? `Best: ${comp.bestScore}` : (unlocked ? 'Ready' : 'Locked')}</span>
+      `;
+      if (unlocked) {
+        card.addEventListener('click', () => startLevel(idx));
+      }
+      grid.appendChild(card);
+    });
+    overlayLevels.classList.remove('hidden');
+  }
+
+  function pauseGame() {
+    if (state.screen !== 'playing') return;
+    state.screen = 'paused';
+    document.getElementById('pause-level-info').textContent = `Level ${state.level.id} — ${state.level.name}`;
+    overlayPause.classList.remove('hidden');
+  }
+
+  function resumeGame() {
+    if (state.screen !== 'paused') return;
+    state.screen = 'playing';
+    overlayPause.classList.add('hidden');
+  }
+
+  function toggleHint() {
+    if (!state.level) return;
+    hintText.textContent = state.level.hint;
