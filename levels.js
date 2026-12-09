@@ -212,3 +212,46 @@ window.GEODE_LEVELS = [
       { id: 'SP2', socket: 'S2', rot: 2 }
     ],
     targets: [
+      { id: 'T1', node: 'T1', ripplePhase: 0, mode: 'single', label: 'Ripple 0°' },
+      { id: 'T2', node: 'T2', ripplePhase: 1, mode: 'single', label: 'Ripple 90°' }
+    ],
+    barriers: [],
+    shards: [
+      { id: 'SH1', x: 500, y: 380, radius: 95, period: 4.6, activeRatio: 0.55, offset: 0.0 },
+      { id: 'SH2', x: 690, y: 200, radius: 75, period: 5.0, activeRatio: 0.45, offset: 0.5 }
+    ]
+  },
+
+  // LEVEL 6 – Three-Node Interference
+  {
+    id: 6,
+    name: 'Three-Node Interference',
+    subtitle: 'Align three splitters across Red, Amber, and Cyan barriers.',
+    hint: 'T2 is a Dual-Wave Target! Send two waves with a 180° phase difference into T2 while cancelling T1.',
+    maxMoves: null,
+    startEnergy: 65,
+    instabilityRate: 0,
+    nodes: {
+      E1: { x: 90, y: 200, type: 'emitter' },
+      E2: { x: 90, y: 420, type: 'emitter' },
+      S1: { x: 270, y: 200, type: 'socket', label: 'S1' },
+      S2: { x: 270, y: 420, type: 'socket', label: 'S2' },
+      C1: { x: 480, y: 200, type: 'node' },
+      B1: { x: 480, y: 420, type: 'node' },
+      S3: { x: 660, y: 310, type: 'socket', label: 'S3' },
+      B2: { x: 660, y: 130, type: 'node' },
+      T1: { x: 880, y: 130, type: 'target' },
+      T2: { x: 880, y: 370, type: 'target' }
+    },
+    channels: [
+      { from: 'E1', to: 'S1' },
+      { from: 'S1', to: 'C1' },
+      { from: 'C1', to: 'B2' },
+      { from: 'C1', to: 'S3', cyanOnly: true },
+      { from: 'B2', to: 'T1' },
+      { from: 'E2', to: 'S2' },
+      { from: 'S2', to: 'B1' },
+      { from: 'B1', to: 'S3' },
+      { from: 'S3', to: 'T2' }
+    ],
+    emitters: [
