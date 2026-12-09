@@ -777,3 +777,68 @@
       ctx.fill();
       ctx.stroke();
       ctx.setLineDash([]);
+
+      // Shard crystal icon
+      ctx.translate(st.x, st.y);
+      ctx.rotate(state.elapsed * (st.active ? 2.2 : 0.4));
+      ctx.fillStyle = st.active ? '#f43f5e' : (st.warning ? '#f59e0b' : '#64748b');
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const ang = (i * Math.PI) / 3;
+        const r = i % 2 === 0 ? 15 : 8;
+        if (i === 0) ctx.moveTo(Math.cos(ang) * r, Math.sin(ang) * r);
+        else ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 4. Energy Orb (Level 4)
+    if (state.energyOrb && !state.energyOrb.collected) {
+      const { x, y } = state.energyOrbPos;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, 16 + Math.sin(state.elapsed * 5) * 3, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x, y, 9, 0, Math.PI * 2);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 5. Nodes (Emitters, Sockets, Barriers, Targets, Core)
+    for (const [id, n] of Object.entries(lvl.nodes)) {
+      if (n.type === 'socket') {
+        const isCursor = state.cursorNodeId === id;
+        const occupied = !!getSplitterAt(id);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 21, 0, Math.PI * 2);
+        ctx.fillStyle = state.facetShiftArmed && !occupied
+          ? 'rgba(168, 85, 247, 0.25)'
+          : 'rgba(15, 23, 42, 0.9)';
+        ctx.strokeStyle = isCursor ? '#fbbf24' : (occupied ? '#38bdf8' : 'rgba(148, 163, 184, 0.5)');
+        ctx.lineWidth = isCursor ? 3 : 2;
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(n.label || id, n.x, n.y + 34);
+        ctx.restore();
+      } else if (n.type === 'emitter') {
+        const em = lvl.emitters.find(e => e.node === id);
+        const col = PHASE_COLORS[em ? em.phase : 0];
+        ctx.save();
+        ctx.translate(n.x, n.y);
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
