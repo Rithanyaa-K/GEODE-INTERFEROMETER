@@ -258,3 +258,68 @@
     if (state.facetShiftArmed) {
       state.facetShiftArmed = false;
       state.energy -= 30;
+      state.facetShiftCd = 6;
+      window.GeodeAudio.playSpecial();
+      setTicker(`Facet Shift! Teleported ${sp.id} to ${targetSocketId}.`);
+    } else {
+      window.GeodeAudio.playMove();
+      setTicker(`Moved ${sp.id} to socket ${targetSocketId}.`);
+    }
+
+    sp.socket = targetSocketId;
+    state.cursorNodeId = targetSocketId;
+    const n = state.level.nodes[targetSocketId];
+    spawnParticles(n.x, n.y, '#38bdf8', 14);
+    updateHUD();
+    return true;
+  }
+
+  function cycleSplitter() {
+    if (state.screen !== 'playing' || state.splitters.length === 0) return;
+    const idx = state.splitters.findIndex(s => s.id === state.selectedSplitterId);
+    const next = state.splitters[(idx + 1) % state.splitters.length];
+    state.selectedSplitterId = next.id;
+    state.cursorNodeId = next.socket;
+    window.GeodeAudio.playSelect();
+    setTicker(`Selected ${next.id} at ${next.socket} (+${PHASE_LABELS[next.rot]}).`);
+    updateHUD();
+  }
+
+  // Special Actions
+  function activatePhaseLock() {
+    if (state.screen !== 'playing') return;
+    if (state.phaseLockCd > 0 || state.energy < 25) return;
+    state.energy -= 25;
+    state.phaseLockTimer = 5.0;
+    state.phaseLockCd = 8.0;
+    window.GeodeAudio.playSpecial();
+    setTicker('Phase Lock active (5s): Barrier & shard cycles frozen!');
+    updateHUD();
+  }
+
+  function activateFacetShift() {
+    if (state.screen !== 'playing') return;
+    if (state.facetShiftCd > 0 || state.energy < 30) return;
+    state.facetShiftArmed = !state.facetShiftArmed;
+    window.GeodeAudio.playSelect();
+    setTicker(state.facetShiftArmed
+      ? 'Facet Shift armed: Click any open socket to teleport selected splitter!'
+      : 'Facet Shift cancelled.');
+    updateHUD();
+  }
+
+  function activateResonanceShield() {
+    if (state.screen !== 'playing') return;
+    if (state.resShieldCd > 0 || state.energy < 35) return;
+    state.energy -= 35;
+    state.resShieldTimer = 7.0;
+    state.resShieldCd = 10.0;
+    window.GeodeAudio.playSpecial();
+    setTicker('Resonance Shield active (7s): Waves are protected from crystal shards!');
+    updateHUD();
+  }
+
+  // Particles
+  function spawnParticles(x, y, color, count = 16) {
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
