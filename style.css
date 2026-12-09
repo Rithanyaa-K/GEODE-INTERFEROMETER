@@ -562,3 +562,53 @@ html, body {
 /* How to Play Grid */
 .how-grid {
   display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.how-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.how-card h3 {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: var(--cyan);
+}
+
+.how-card code {
+  background: rgba(15, 23, 42, 0.9);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--gold);
+}
+
+.c-red { color: #fb7185; font-weight: 700; }
+.c-amber { color: #fbbf24; font-weight: 700; }
+.c-cyan { color: #38bdf8; font-weight: 700; }
+
+/* Win Stats */
+.win-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.win-stats div {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.win-stats span { font-size: 10px; color: var(--text-dim); }
+.win-stats strong { font-size: 16px; color: var(--gold); }
