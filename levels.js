@@ -469,3 +469,45 @@ window.GEODE_LEVELS = [
       { from: 'E1', to: 'S1' },
       { from: 'S1', to: 'B1' },
       { from: 'S1', to: 'C1' },
+      { from: 'B1', to: 'S3' },
+      { from: 'E2', to: 'S2' },
+      { from: 'S2', to: 'C1' },
+      { from: 'S2', to: 'B2' },
+      { from: 'B2', to: 'S5' },
+      { from: 'C1', to: 'S4' },
+      { from: 'C1', to: 'S3', cyanOnly: true },
+      { from: 'S3', to: 'T1' },
+      { from: 'S3', to: 'CORE' },
+      { from: 'S4', to: 'CORE' },
+      { from: 'S5', to: 'T3' },
+      { from: 'S5', to: 'CORE' },
+      { from: 'CORE', to: 'T2' }
+    ],
+    emitters: [
+      { id: 'E1', node: 'E1', phase: 0, interval: 1.85, speed: 235, energy: 25, phaseCycle: true },
+      { id: 'E2', node: 'E2', phase: 2, interval: 2.05, speed: 235, energy: 25 }
+    ],
+    splitters: [
+      { id: 'SP1', socket: 'S1', rot: 2 },
+      { id: 'SP2', socket: 'S2', rot: 0 },
+      { id: 'SP3', socket: 'S3', rot: 0 },
+      { id: 'SP4', socket: 'S4', rot: 1 }
+    ],
+    targets: [
+      { id: 'T1', node: 'T1', ripplePhase: 0, mode: 'single', label: 'Ripple 0°' },
+      { id: 'T2', node: 'T2', ripplePhase: 0, mode: 'dual', label: 'Core Δ180°' },
+      { id: 'T3', node: 'T3', ripplePhase: 1, mode: 'single', label: 'Ripple 90°' }
+    ],
+    barriers: [
+      { id: 'BR1', node: 'B1', color: 'red', period: 3.8, activeRatio: 0.4, offset: 0.0 },
+      { id: 'BC1', node: 'C1', color: 'cyan', period: 4.3, activeRatio: 0.5, offset: 0.25, redirectTo: 'S3' },
+      { id: 'BA1', node: 'B2', color: 'amber', period: 4.0, activeRatio: 0.38, offset: 0.15 }
+    ],
+    shards: [
+      {
+        id: 'SH1', x: 740, y: 180, radius: 72, period: 3.8, activeRatio: 0.5, offset: 0.0,
+        movePath: [{ x: 740, y: 180 }, { x: 740, y: 420 }], moveSpeed: 0.5
+      }
+    ]
+  }
+];
