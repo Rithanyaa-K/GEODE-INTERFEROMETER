@@ -452,3 +452,68 @@
     // Update Particles
     state.particles = state.particles.filter(p => {
       p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vx *= 0.96;
+      p.vy *= 0.96;
+      p.life -= dt;
+      return p.life > 0;
+    });
+
+    // Core Charging (Level 10 finale)
+    if (state.coreCharging) {
+      state.coreCharge += dt * 0.6;
+      const coreNode = lvl.nodes.CORE;
+      if (Math.random() < 0.45 && coreNode) {
+        spawnParticles(coreNode.x, coreNode.y, '#fbbf24', 4);
+      }
+      if (state.coreCharge >= 1) {
+        triggerWin();
+        return;
+      }
+    }
+
+    // Check Lose Condition
+    if (state.instability >= 100) {
+      triggerLose('Instability reached 100%! Too many misaligned waves or shard collisions.');
+      return;
+    }
+
+    updateHUD();
+  }
+
+  function handleWaveArrival(w) {
+    const lvl = state.level;
+    const node = lvl.nodes[w.toNode];
+    if (!node) return;
+
+    // 1. Check Barrier at node
+    const barrier = lvl.barriers.find(b => b.node === w.toNode);
+    if (barrier) {
+      const bst = getBarrierState(barrier);
+      if (barrier.color === 'red' && bst.active) {
+        state.instability = Math.min(100, state.instability + 6);
+        spawnParticles(node.x, node.y, '#f43f5e', 12);
+        window.GeodeAudio.playBarrierBlock();
+        return;
+      }
+      if (barrier.color === 'amber' && !bst.open) {
+        state.instability = Math.min(100, state.instability + 5);
+        spawnParticles(node.x, node.y, '#f59e0b', 12);
+        window.GeodeAudio.playBarrierBlock();
+        return;
+      }
+      if (barrier.color === 'cyan' && bst.active && barrier.redirectTo) {
+        spawnParticles(node.x, node.y, '#38bdf8', 12);
+        window.GeodeAudio.playCyanRedirect();
+        spawnWave(w.toNode, barrier.redirectTo, w.phase, w.speed, w.energy);
+        return;
+      }
+    }
+
+    // 2. Check Target at node
+    const target = lvl.targets.find(t => t.node === w.toNode);
+    if (target) {
+      const ts = state.targetStates[target.id];
+      if (ts.cleared) return;
+
+      if (target.mode === 'single') {
