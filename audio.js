@@ -31,3 +31,20 @@ class GeodeAudio {
   startAmbient() {
     if (!this.enabled) return;
     this.init();
+    if (!this.ctx || this.ambientRunning) return;
+    this.ambientRunning = true;
+
+    this.ambientGain = this.ctx.createGain();
+    this.ambientGain.gain.value = 0.035;
+    this.ambientGain.connect(this.ctx.destination);
+
+    // Soft crystalline cavern drone (D minor9 / suspended harmonic)
+    const freqs = [110, 164.81, 220, 329.63];
+    freqs.forEach((f, idx) => {
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+      osc.frequency.value = f;
+      g.gain.value = idx === 0 ? 0.45 : 0.18;
+      osc.connect(g);
+      g.connect(this.ambientGain);
