@@ -1036,3 +1036,68 @@
 
   // Mouse Input
   function getCanvasCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * 1000,
+      y: ((e.clientY - rect.top) / rect.height) * 600
+    };
+  }
+
+  canvas.addEventListener('click', (e) => {
+    if (state.screen !== 'playing') return;
+    const { x, y } = getCanvasCoords(e);
+    const sockets = getSocketIds();
+
+    let clickedSocket = null;
+    for (const sid of sockets) {
+      const n = state.level.nodes[sid];
+      if (Math.hypot(x - n.x, y - n.y) <= 28) {
+        clickedSocket = sid;
+        break;
+      }
+    }
+    if (!clickedSocket) return;
+
+    const spAtSocket = getSplitterAt(clickedSocket);
+    if (spAtSocket) {
+      if (spAtSocket.id === state.selectedSplitterId) {
+        rotateSelectedSplitter();
+      } else {
+        state.selectedSplitterId = spAtSocket.id;
+        state.cursorNodeId = clickedSocket;
+        window.GeodeAudio.playSelect();
+        setTicker(`Selected ${spAtSocket.id} at ${clickedSocket}. Click again or press Space to rotate.`);
+        updateHUD();
+      }
+    } else {
+      moveSelectedSplitterTo(clickedSocket);
+    }
+  });
+
+  canvas.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    if (state.screen === 'playing') rotateSelectedSplitter();
+  });
+
+  // Keyboard Input
+  window.addEventListener('keydown', (e) => {
+    if (state.screen !== 'playing') {
+      if (e.key === 'Escape' && state.screen === 'paused') {
+        resumeGame();
+      }
+      return;
+    }
+
+    const key = e.key.toLowerCase();
+    if (key === 'r') {
+      startLevel(state.levelIdx);
+      return;
+    }
+    if (key === 'p' || e.key === 'Escape') {
+      pauseGame();
+      return;
+    }
+    if (key === 'h') {
+      toggleHint();
+      return;
+    }
