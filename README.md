@@ -16,3 +16,11 @@ A 2D HTML5 Canvas strategy puzzle game set inside luminous crystalline geode cav
   - `2` **Facet Shift**: Teleport the selected splitter to any open socket.
   - `3` **Resonance Shield**: Protect channels from active crystal shards.
 - **Audio & Persistence**: Synthesized Web Audio sound effects/ambient drone and `localStorage` level progress saving.
+
+## Controls
+- **Mouse**: Click a splitter or open socket to select/move; click the selected splitter again or right-click to rotate.
+- **Keyboard**:
+  - `WASD` / `Arrow Keys`: Move socket cursor
+  - `Enter`: Move splitter to cursor or rotate
+  - `Space`: Rotate selected splitter
+  - `Tab`: Cycle through splitters
