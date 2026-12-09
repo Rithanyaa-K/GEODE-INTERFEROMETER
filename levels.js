@@ -1,0 +1,43 @@
+// 10 Hand-Crafted Solvable Levels for Geode Interferometer
+// Logical Canvas: 1000 x 600
+
+window.GEODE_LEVELS = [
+  // LEVEL 1 – First Reflection
+  {
+    id: 1,
+    name: 'First Reflection',
+    subtitle: 'Move and rotate quartz splitters to cancel the destructive ripple.',
+    hint: 'Select the splitter on Socket S1 (or move one to S2) and press Space to rotate it until its phase is +180° (Need 180° at the target).',
+    maxMoves: null,
+    startEnergy: 50,
+    instabilityRate: 0,
+    nodes: {
+      E1: { x: 110, y: 300, type: 'emitter' },
+      S1: { x: 340, y: 300, type: 'socket', label: 'S1' },
+      S2: { x: 560, y: 300, type: 'socket', label: 'S2' },
+      S3: { x: 560, y: 150, type: 'socket', label: 'S3' },
+      T1: { x: 860, y: 150, type: 'target' },
+      D1: { x: 860, y: 450, type: 'sink' }
+    },
+    channels: [
+      { from: 'E1', to: 'S1' },
+      { from: 'S1', to: 'S2' },
+      { from: 'S1', to: 'S3' },
+      { from: 'S2', to: 'D1' },
+      { from: 'S3', to: 'T1' }
+    ],
+    emitters: [
+      { id: 'E1', node: 'E1', phase: 0, interval: 2.2, speed: 190, energy: 20 }
+    ],
+    splitters: [
+      { id: 'SP1', socket: 'S1', rot: 0 },
+      { id: 'SP2', socket: 'S2', rot: 1 }
+    ],
+    targets: [
+      { id: 'T1', node: 'T1', ripplePhase: 0, mode: 'single', label: 'Ripple 0°' }
+    ],
+    barriers: [],
+    shards: []
+  },
+
+  // LEVEL 2 – Double Path
