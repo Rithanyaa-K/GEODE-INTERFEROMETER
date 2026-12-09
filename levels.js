@@ -298,3 +298,46 @@ window.GEODE_LEVELS = [
       { from: 'S1', to: 'S2', shiftPeriod: 7.0, shiftOffset: 0.0 },
       { from: 'S1', to: 'S3', shiftPeriod: 7.0, shiftOffset: 0.5 },
       { from: 'S2', to: 'T1' },
+      { from: 'S2', to: 'S4' },
+      { from: 'S3', to: 'T2' },
+      { from: 'S3', to: 'S4' },
+      { from: 'S4', to: 'T1' },
+      { from: 'S4', to: 'T2' }
+    ],
+    emitters: [
+      { id: 'E1', node: 'E1', phase: 0, interval: 1.9, speed: 220, energy: 25 }
+    ],
+    splitters: [
+      { id: 'SP1', socket: 'S1', rot: 0 },
+      { id: 'SP2', socket: 'S4', rot: 2 }
+    ],
+    targets: [
+      { id: 'T1', node: 'T1', ripplePhase: 0, mode: 'single', label: 'Ripple 0°' },
+      { id: 'T2', node: 'T2', ripplePhase: 1, mode: 'single', label: 'Ripple 90°' }
+    ],
+    barriers: [],
+    shards: [
+      {
+        id: 'SH1', x: 585, y: 180, radius: 78, period: 3.8, activeRatio: 0.55, offset: 0.0,
+        movePath: [{ x: 585, y: 180 }, { x: 585, y: 420 }], moveSpeed: 0.55
+      }
+    ]
+  },
+
+  // LEVEL 8 – Crystal Maze
+  {
+    id: 8,
+    name: 'Crystal Maze',
+    subtitle: 'Navigate interconnected crystal conduits with limited starting energy.',
+    hint: 'Only 35 starting energy! Route E1 through S1 -> S3 -> S5 for T2, and use Cyan C1 to feed T1.',
+    maxMoves: null,
+    startEnergy: 35,
+    instabilityRate: 0.25,
+    nodes: {
+      E1: { x: 90, y: 300, type: 'emitter' },
+      S1: { x: 250, y: 300, type: 'socket', label: 'S1' },
+      S2: { x: 420, y: 140, type: 'socket', label: 'S2' },
+      S3: { x: 420, y: 460, type: 'socket', label: 'S3' },
+      C1: { x: 600, y: 140, type: 'node' },
+      S4: { x: 600, y: 300, type: 'socket', label: 'S4' },
+      S5: { x: 600, y: 460, type: 'socket', label: 'S5' },
