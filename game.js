@@ -1,8 +1,6 @@
 // Geode Interferometer — 2D HTML5 Canvas Strategy Game Engine
 (() => {
-  const SAVE_KEY = 'geode_interferometer_save_v1';
-  const PHASE_LABELS = ['0°', '90°', '180°', '270°'];
-  const PHASE_COLORS = ['#38bdf8', '#a855f7', '#fbbf24', '#10b981'];
+  const { PHASE_LABELS, PHASE_COLORS } = window.GEODE_CONSTANTS;
 
   // DOM Elements
   const canvas = document.getElementById('game-canvas');
@@ -72,24 +70,11 @@
   };
 
   function loadSave() {
-    try {
-      const raw = localStorage.getItem(SAVE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        return {
-          unlockedLevel: parsed.unlockedLevel || 1,
-          completed: parsed.completed || {},
-          totalScore: parsed.totalScore || 0
-        };
-      }
-    } catch (e) {}
-    return { unlockedLevel: 1, completed: {}, totalScore: 0 };
+    return window.GeodeStorage.load();
   }
 
   function writeSave() {
-    try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify(save));
-    } catch (e) {}
+    window.GeodeStorage.save(save);
   }
 
   function generateBgCrystals() {
@@ -321,19 +306,7 @@
 
   // Particles
   function spawnParticles(x, y, color, count = 16) {
-    for (let i = 0; i < count; i++) {
-      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-      const spd = 40 + Math.random() * 110;
-      state.particles.push({
-        x, y,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd,
-        life: 0.5 + Math.random() * 0.45,
-        maxLife: 0.95,
-        color,
-        size: 2 + Math.random() * 3
-      });
-    }
+    window.GeodeParticles.spawn(state.particles, x, y, color, count);
   }
 
   // Wave Spawning & Simulation
@@ -450,14 +423,7 @@
     state.waves = remainingWaves;
 
     // Update Particles
-    state.particles = state.particles.filter(p => {
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      p.vx *= 0.96;
-      p.vy *= 0.96;
-      p.life -= dt;
-      return p.life > 0;
-    });
+    state.particles = window.GeodeParticles.update(state.particles, dt);
 
     // Core Charging (Level 10 finale)
     if (state.coreCharging) {
@@ -1013,15 +979,7 @@
     }
 
     // 9. Particles
-    for (const p of state.particles) {
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
+    window.GeodeParticles.render(ctx, state.particles);
   }
 
   // Main Loop
@@ -1034,114 +992,84 @@
     requestAnimationFrame(loop);
   }
 
-  // Mouse Input
-  function getCanvasCoords(e) {
-    const rect = canvas.getBoundingClientRect();
-    return {
-      x: ((e.clientX - rect.left) / rect.width) * 1000,
-      y: ((e.clientY - rect.top) / rect.height) * 600
-    };
-  }
+  // Mouse & Keyboard Input
+  window.GeodeControls.bind(canvas, {
+    onCanvasClick(x, y) {
+      if (state.screen !== 'playing') return;
+      const sockets = getSocketIds();
 
-  canvas.addEventListener('click', (e) => {
-    if (state.screen !== 'playing') return;
-    const { x, y } = getCanvasCoords(e);
-    const sockets = getSocketIds();
-
-    let clickedSocket = null;
-    for (const sid of sockets) {
-      const n = state.level.nodes[sid];
-      if (Math.hypot(x - n.x, y - n.y) <= 28) {
-        clickedSocket = sid;
-        break;
-      }
-    }
-    if (!clickedSocket) return;
-
-    const spAtSocket = getSplitterAt(clickedSocket);
-    if (spAtSocket) {
-      if (spAtSocket.id === state.selectedSplitterId) {
-        rotateSelectedSplitter();
-      } else {
-        state.selectedSplitterId = spAtSocket.id;
-        state.cursorNodeId = clickedSocket;
-        window.GeodeAudio.playSelect();
-        setTicker(`Selected ${spAtSocket.id} at ${clickedSocket}. Click again or press Space to rotate.`);
-        updateHUD();
-      }
-    } else {
-      moveSelectedSplitterTo(clickedSocket);
-    }
-  });
-
-  canvas.addEventListener('contextmenu', (e) => {
-    e.preventDefault();
-    if (state.screen === 'playing') rotateSelectedSplitter();
-  });
-
-  // Keyboard Input
-  window.addEventListener('keydown', (e) => {
-    if (state.screen !== 'playing') {
-      if (e.key === 'Escape' && state.screen === 'paused') {
-        resumeGame();
-      }
-      return;
-    }
-
-    const key = e.key.toLowerCase();
-    if (key === 'r') {
-      startLevel(state.levelIdx);
-      return;
-    }
-    if (key === 'p' || e.key === 'Escape') {
-      pauseGame();
-      return;
-    }
-    if (key === 'h') {
-      toggleHint();
-      return;
-    }
-    if (key === 'm') {
-      toggleAudio();
-      return;
-    }
-    if (key === ' ') {
-      e.preventDefault();
-      rotateSelectedSplitter();
-      return;
-    }
-    if (key === 'tab') {
-      e.preventDefault();
-      cycleSplitter();
-      return;
-    }
-    if (key === '1') { activatePhaseLock(); return; }
-    if (key === '2') { activateFacetShift(); return; }
-    if (key === '3') { activateResonanceShield(); return; }
-
-    if (key === 'enter') {
-      if (state.cursorNodeId) {
-        const sp = getSplitterAt(state.cursorNodeId);
-        if (sp) {
-          state.selectedSplitterId = sp.id;
-          rotateSelectedSplitter();
-        } else {
-          moveSelectedSplitterTo(state.cursorNodeId);
+      let clickedSocket = null;
+      for (const sid of sockets) {
+        const n = state.level.nodes[sid];
+        if (Math.hypot(x - n.x, y - n.y) <= 28) {
+          clickedSocket = sid;
+          break;
         }
       }
-      return;
-    }
+      if (!clickedSocket) return;
 
-    // Directional cursor navigation between sockets
-    const dirMap = {
-      arrowright: [1, 0], d: [1, 0],
-      arrowleft: [-1, 0], a: [-1, 0],
-      arrowdown: [0, 1], s: [0, 1],
-      arrowup: [0, -1], w: [0, -1]
-    };
-    if (dirMap[key]) {
-      e.preventDefault();
-      moveCursorInDirection(dirMap[key][0], dirMap[key][1]);
+      const spAtSocket = getSplitterAt(clickedSocket);
+      if (spAtSocket) {
+        if (spAtSocket.id === state.selectedSplitterId) {
+          rotateSelectedSplitter();
+        } else {
+          state.selectedSplitterId = spAtSocket.id;
+          state.cursorNodeId = clickedSocket;
+          window.GeodeAudio.playSelect();
+          setTicker(`Selected ${spAtSocket.id} at ${clickedSocket}. Click again or press Space to rotate.`);
+          updateHUD();
+        }
+      } else {
+        moveSelectedSplitterTo(clickedSocket);
+      }
+    },
+
+    onRotate() {
+      if (state.screen === 'playing') rotateSelectedSplitter();
+    },
+
+    onKeyDown(e) {
+      if (state.screen !== 'playing') {
+        if (e.key === 'Escape' && state.screen === 'paused') {
+          resumeGame();
+        }
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      if (key === 'r') { startLevel(state.levelIdx); return; }
+      if (key === 'p' || e.key === 'Escape') { pauseGame(); return; }
+      if (key === 'h') { toggleHint(); return; }
+      if (key === 'm') { toggleAudio(); return; }
+      if (key === ' ') { e.preventDefault(); rotateSelectedSplitter(); return; }
+      if (key === 'tab') { e.preventDefault(); cycleSplitter(); return; }
+      if (key === '1') { activatePhaseLock(); return; }
+      if (key === '2') { activateFacetShift(); return; }
+      if (key === '3') { activateResonanceShield(); return; }
+
+      if (key === 'enter') {
+        if (state.cursorNodeId) {
+          const sp = getSplitterAt(state.cursorNodeId);
+          if (sp) {
+            state.selectedSplitterId = sp.id;
+            rotateSelectedSplitter();
+          } else {
+            moveSelectedSplitterTo(state.cursorNodeId);
+          }
+        }
+        return;
+      }
+
+      const dirMap = {
+        arrowright: [1, 0], d: [1, 0],
+        arrowleft: [-1, 0], a: [-1, 0],
+        arrowdown: [0, 1], s: [0, 1],
+        arrowup: [0, -1], w: [0, -1]
+      };
+      if (dirMap[key]) {
+        e.preventDefault();
+        moveCursorInDirection(dirMap[key][0], dirMap[key][1]);
+      }
     }
   });
 
